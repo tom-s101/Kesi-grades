@@ -132,6 +132,10 @@ the same any time. The script also gives each teacher their classes, and
 switches off anyone at those campuses who isn't on the list. Re-running it
 never resets a password a teacher has already changed.
 
+**An admin login not tied to any campus:** run
+`supabase/seed/head_admin.sql`. It signs in as **Head Admin** with the
+password `trueeducation`, and has full admin access to every campus.
+
 An admin (in admin view) can see who is still on the starting password,
 who has chosen their own, and when each teacher last signed in, on
 **Teacher logins** in the sidebar, and reset anyone back to the starting
