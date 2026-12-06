@@ -32,6 +32,11 @@ const nextConfig: NextConfig = {
   },
 
   poweredByHeader: false,
+
+  // The report card used to live inside the app; it has its own print page now.
+  async redirects() {
+    return [{ source: "/reports/report-card/:id", destination: "/print/report-cards?student=:id", permanent: false }];
+  },
 };
 
 export default nextConfig;

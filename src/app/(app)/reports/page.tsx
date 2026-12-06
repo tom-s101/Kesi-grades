@@ -17,6 +17,7 @@ import { Button } from "@/components/ui/button";
 import { SectionLoader } from "@/components/ui/loader";
 import { ReportCardPicker } from "@/components/reports/report-card-picker";
 import { QuarterReportPicker } from "@/components/reports/quarter-report-picker";
+import { ClassReportCards } from "@/components/reports/class-report-cards";
 
 export default async function ReportsPage({
   searchParams,
@@ -74,7 +75,10 @@ export default async function ReportsPage({
         <Card data-tour="reports-cards">
           <CardHeader>
             <CardTitle>Report cards</CardTitle>
-            <CardDescription>Printable, DepEd-style — save as PDF or print directly.</CardDescription>
+            <CardDescription>
+              The school&rsquo;s Learner&rsquo;s Progress Report Card, filled in with grades and attendance. Print it
+              on both sides of a landscape sheet and fold it in half.
+            </CardDescription>
           </CardHeader>
           <CardContent>
             {/* Exports are usable straight away; the student list
@@ -106,17 +110,21 @@ async function QuarterReport({ teacher }: { teacher: CurrentTeacher }) {
 }
 
 async function ReportCards({ teacher }: { teacher: CurrentTeacher }) {
-  const [{ rows: students }, gradeLevels, schools] = await Promise.all([
+  const [{ rows: students }, gradeLevels, schools, sections] = await Promise.all([
     getStudentListRows(teacher),
     getGradeLevels(),
     teacher.is_master_admin ? getSchools() : Promise.resolve([]),
+    getSectionOptions(teacher),
   ]);
   return (
-    <ReportCardPicker
-      students={students}
-      gradeLevels={gradeLevels}
-      schools={schools}
-      showSchool={teacher.is_master_admin}
-    />
+    <>
+      <ClassReportCards sections={sections.map((s) => ({ id: s.id, label: s.label }))} />
+      <ReportCardPicker
+        students={students}
+        gradeLevels={gradeLevels}
+        schools={schools}
+        showSchool={teacher.is_master_admin}
+      />
+    </>
   );
 }

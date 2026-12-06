@@ -83,7 +83,7 @@ export function ReportCardPicker({
         {filtered.map((s) => (
           <Link
             key={s.id}
-            href={`/reports/report-card/${s.id}`}
+            href={`/print/report-cards?student=${s.id}`}
             className="flex items-center justify-between gap-3 py-3 active:bg-surface-sunken sm:py-2.5"
           >
             <span className="min-w-0">

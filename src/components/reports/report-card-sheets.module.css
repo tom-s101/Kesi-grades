@@ -1,0 +1,366 @@
+/*
+ * The school's Learner's Progress Report Card: two landscape sheets
+ * (outside, inside), each two panels wide, folded down the middle.
+ * Sized to fit both A4 and Letter (short bond) landscape at 8 mm
+ * margins: 263 × 194 mm is the smaller of the two printable areas.
+ */
+
+.sheet {
+  page: kesi-card;
+  box-sizing: border-box;
+  width: 263mm;
+  height: 194mm;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #fff;
+  color: #000;
+  font-family: var(--font-card), Calibri, Carlito, Arial, sans-serif;
+  font-size: 9pt;
+  line-height: 1.2;
+  break-after: page;
+  overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.sheet:last-child {
+  break-after: auto;
+}
+
+@media screen {
+  .sheet {
+    margin: 0 auto 10mm;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 0.18), 0 8px 24px rgb(0 0 0 / 0.12);
+    background-image: linear-gradient(to right, transparent calc(50% - 0.25px), #d5d5d5 calc(50% - 0.25px), #d5d5d5 calc(50% + 0.25px), transparent calc(50% + 0.25px));
+  }
+}
+
+.panel {
+  box-sizing: border-box;
+  height: 100%;
+  padding: 5mm 9mm 4mm;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.arial {
+  font-family: var(--font-card-arial), Arial, "Liberation Sans", Helvetica, sans-serif;
+}
+
+.b {
+  font-weight: 700;
+}
+
+.center {
+  text-align: center;
+}
+
+.u {
+  text-decoration: underline;
+}
+
+/* A blank to write on, or a filled-in value sitting on its line. */
+.line {
+  display: inline-block;
+  border-bottom: 0.8pt solid #000;
+  min-height: 1.15em;
+  vertical-align: bottom;
+  padding: 0 1mm;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fill {
+  flex: 1;
+}
+
+.small {
+  font-size: 7.2pt;
+}
+
+/* ---------- Outside, left: student's comments + certificate ---------- */
+
+.intro {
+  margin: 2mm 0 0;
+  font-size: 9.5pt;
+  line-height: 1.4;
+  text-align: justify;
+}
+
+.commentHead {
+  display: grid;
+  grid-template-columns: 1fr 34mm;
+  gap: 6mm;
+  margin: 3mm 0 1.4mm;
+  font-size: 9.5pt;
+}
+
+.commentBlock {
+  display: grid;
+  grid-template-columns: 1fr 34mm;
+  column-gap: 6mm;
+  margin-bottom: 3mm;
+  font-size: 9.5pt;
+}
+
+.commentLines {
+  display: flex;
+  flex-direction: column;
+  gap: 2.2mm;
+}
+
+.commentFirst {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5mm;
+}
+
+.rule {
+  border-bottom: 0.8pt solid #000;
+  height: 3.4mm;
+}
+
+.signLine {
+  border-bottom: 0.8pt solid #000;
+  height: 4mm;
+}
+
+.thickRule {
+  border-top: 1.6pt solid #000;
+  margin: 1mm 0 2mm;
+}
+
+.cert {
+  font-size: 10pt;
+}
+
+.cert p {
+  margin: 0;
+}
+
+.sigBlock {
+  width: 52mm;
+  margin: 4.5mm auto 0;
+  text-align: center;
+}
+
+.sigBlock .rule {
+  height: 4mm;
+  margin-bottom: 0.8mm;
+}
+
+/* ---------- Outside, right: the front cover ---------- */
+
+.letterhead {
+  display: grid;
+  grid-template-columns: 19mm 1fr 19mm;
+  align-items: center;
+  gap: 2mm;
+  padding-bottom: 1.2mm;
+  border-bottom: 1.8pt solid #000;
+}
+
+.letterhead img {
+  width: 17mm;
+  height: 17mm;
+  object-fit: contain;
+}
+
+.sealSpace {
+  width: 17mm;
+  height: 17mm;
+}
+
+.letterhead p {
+  margin: 0;
+  font-weight: 700;
+  font-size: 8.6pt;
+  line-height: 1.22;
+  text-align: center;
+}
+
+.schoolName {
+  margin: 2.6mm 0 0;
+  text-align: center;
+  font-size: 11pt;
+}
+
+.schoolName strong {
+  font-size: 11.5pt;
+}
+
+.schoolId {
+  margin: 0.8mm 0 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 9.5pt;
+}
+
+.title {
+  margin: 2.4mm 0 2.2mm;
+  text-align: center;
+  font-weight: 700;
+  font-size: 10pt;
+}
+
+.info {
+  display: grid;
+  grid-template-columns: 55% 45%;
+  row-gap: 1.6mm;
+  font-size: 9pt;
+  margin-bottom: 1.6mm;
+}
+
+.infoRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 1mm;
+  min-width: 0;
+}
+
+.grid {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.grid th,
+.grid td {
+  border: 0.75pt solid #000;
+  padding: 0 1.2mm;
+  height: 4.95mm;
+  font-size: 9pt;
+}
+
+.grid td.num,
+.grid th.num {
+  text-align: center;
+  padding: 0;
+}
+
+.grades th {
+  font-weight: 700;
+}
+
+.grades td.subject {
+  font-weight: 700;
+}
+
+.grades td.indent {
+  font-weight: 400;
+  padding-left: 4mm;
+}
+
+.grades td.inset {
+  padding-left: 5mm;
+}
+
+.grades td.average {
+  padding-left: 13mm;
+}
+
+.attendance {
+  margin-top: 2mm;
+}
+
+.attendance th,
+.attendance td {
+  height: 4.45mm;
+  font-size: 8.6pt;
+}
+
+.attendance th {
+  font-weight: 400;
+}
+
+.footRow {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 4mm;
+  margin-top: 2.6mm;
+  font-size: 9pt;
+}
+
+.adviser {
+  margin-top: 0.6mm;
+  text-align: right;
+  padding-right: 6mm;
+}
+
+/* ---------- Inside, left: parent's comments + character building ---------- */
+
+.parentIntro {
+  margin: 3mm 0 0 4mm;
+  display: grid;
+  grid-template-columns: 5mm 1fr;
+  font-weight: 700;
+  font-size: 9.5pt;
+  line-height: 1.45;
+}
+
+.traits {
+  margin-top: 1.2mm;
+}
+
+.traits th,
+.traits td {
+  height: 5mm;
+  font-size: 9.5pt;
+}
+
+.traitNo {
+  display: inline-block;
+  width: 6mm;
+}
+
+.ratingGuide {
+  display: grid;
+  grid-template-columns: 8mm 34mm 8mm 1fr;
+  row-gap: 2mm;
+  width: 88mm;
+  margin: 2mm auto 0;
+  font-size: 10pt;
+}
+
+/* ---------- Inside, right: homeroom guidance ---------- */
+
+.toTeacher {
+  margin: -1mm 0 0;
+  font-size: 10pt;
+  line-height: 1.3;
+}
+
+.hgTitle {
+  margin: 0.6mm 0 0.4mm;
+  font-weight: 700;
+  font-size: 9.6pt;
+  letter-spacing: 0.01em;
+}
+
+.homeroom th,
+.homeroom td {
+  font-size: 8pt;
+  line-height: 1.1;
+  height: auto;
+  padding: 0.12mm 1mm;
+}
+
+.homeroom td.quarter {
+  text-align: center;
+  font-weight: 700;
+  font-size: 8.6pt;
+}
+
+.homeroom .blankRow td {
+  height: 3.4mm;
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: 50mm 1fr;
+  margin: 0.4mm 0 0 8mm;
+  font-size: 8.8pt;
+  line-height: 1.3;
+}
