@@ -1,12 +1,22 @@
 import { Suspense } from "react";
 import { Download } from "lucide-react";
 import { requireTeacher, type CurrentTeacher } from "@/lib/auth";
-import { getGradeLevels, getSchools, getStudentListRows } from "@/lib/queries";
+import {
+  getCurrentSchoolYear,
+  getGradeLevels,
+  getGradesQuarter,
+  getQuarters,
+  getSchools,
+  getSectionOptions,
+  getStudentListRows,
+} from "@/lib/queries";
+import { findCurrentQuarter, ordinalQuarter } from "@/lib/quarters";
 import { Topbar } from "@/components/layout/topbar";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { SectionLoader } from "@/components/ui/loader";
 import { ReportCardPicker } from "@/components/reports/report-card-picker";
+import { QuarterReportPicker } from "@/components/reports/quarter-report-picker";
 
 export default async function ReportsPage({
   searchParams,
@@ -46,6 +56,21 @@ export default async function ReportsPage({
           </Card>
         )}
 
+        <Card data-tour="reports-quarter">
+          <CardHeader>
+            <CardTitle>Quarter grade report</CardTitle>
+            <CardDescription>
+              Every subject for one class: quizzes (12%), homework &amp; participation (3%) and the exam (85%),
+              the quarterly grade, and pass or fail. Downloads as an Excel file laid out for printing.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Suspense fallback={<SectionLoader label="Loading classes" />}>
+              <QuarterReport teacher={teacher} />
+            </Suspense>
+          </CardContent>
+        </Card>
+
         <Card data-tour="reports-cards">
           <CardHeader>
             <CardTitle>Report cards</CardTitle>
@@ -61,6 +86,22 @@ export default async function ReportsPage({
         </Card>
       </main>
     </>
+  );
+}
+
+async function QuarterReport({ teacher }: { teacher: CurrentTeacher }) {
+  const schoolYear = await getCurrentSchoolYear();
+  if (!schoolYear) return <p className="text-sm text-text-soft">No school year is set up yet.</p>;
+  const [sections, quarters] = await Promise.all([getSectionOptions(teacher), getQuarters(schoolYear.id)]);
+  if (quarters.length === 0) return <p className="text-sm text-text-soft">No school year is set up yet.</p>;
+  // Start on the latest quarter that has exam scores in.
+  const shown = await getGradesQuarter(schoolYear.id, findCurrentQuarter(quarters)?.id ?? null);
+  return (
+    <QuarterReportPicker
+      sections={sections.map((s) => ({ id: s.id, label: s.label }))}
+      quarters={quarters.map((q) => ({ id: q.id, label: ordinalQuarter(q.number) }))}
+      defaultQuarterId={shown?.quarter.id ?? quarters[0].id}
+    />
   );
 }
 

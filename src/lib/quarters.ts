@@ -41,3 +41,9 @@ export function quarterLabel(quarter: Pick<Quarter, "number" | "name">): string 
 export function isFriday(date: Date): boolean {
   return date.getDay() === 5;
 }
+
+/** "1st Quarter" … "4th Quarter", as the school writes it. */
+export function ordinalQuarter(n: number) {
+  const suffix = n === 1 ? "st" : n === 2 ? "nd" : n === 3 ? "rd" : "th";
+  return `${n}${suffix} Quarter`;
+}

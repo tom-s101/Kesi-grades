@@ -11,6 +11,7 @@ import {
   ListChecks,
   NotebookPen,
   PartyPopper,
+  Printer,
   Save,
   Sprout,
   TriangleAlert,
@@ -182,6 +183,14 @@ export function buildTourSteps({ firstName, isHeadTeacher, isAdmin }: TourAudien
       title: "Reports",
       body: "Report cards are under Reports.",
       compactBody: menu("Reports"),
+    },
+    {
+      id: "reports-quarter",
+      route: "/reports",
+      target: "reports-quarter",
+      icon: Printer,
+      title: "Quarter grade report",
+      body: "Pick a class and a quarter, then Print quarter grade report. You get an Excel sheet with every subject: quizzes, homework and exam after weighting, the quarterly grade, and pass or fail.",
     },
     {
       id: "reports-cards",
